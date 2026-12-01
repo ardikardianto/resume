@@ -11,6 +11,10 @@ ResearchGate usually blocks GitHub's servers (HTTP 403), so its numbers can be
 supplied by hand: set RESEARCHGATE_READS and RESEARCHGATE_CITATIONS (the
 workflow's "Run workflow" form fills these in). A value given this way is used
 as-is and the ResearchGate pages are not fetched.
+
+Google Scholar often answers automated requests with HTTP 429 (its "unusual
+traffic" page). GOOGLE_SCHOLAR_CITATIONS works the same way: when set, it is
+used as-is and Scholar is not fetched.
 """
 
 from __future__ import annotations
@@ -195,6 +199,7 @@ def update_index(metrics: dict[str, int | None]) -> bool:
 def main() -> int:
     manual_reads = manual_metric("RESEARCHGATE_READS")
     manual_citations = manual_metric("RESEARCHGATE_CITATIONS")
+    manual_scholar = manual_metric("GOOGLE_SCHOLAR_CITATIONS")
     if manual_reads is None or manual_citations is None:
         fetched_reads, fetched_citations = extract_researchgate_metrics()
     else:
@@ -208,7 +213,9 @@ def main() -> int:
         "researchgate-citations": manual_citations
         if manual_citations is not None
         else preserve_cumulative_floor("researchgate-citations", fetched_citations),
-        "google-scholar-citations": preserve_cumulative_floor(
+        "google-scholar-citations": manual_scholar
+        if manual_scholar is not None
+        else preserve_cumulative_floor(
             "google-scholar-citations",
             preserve_on_error("google-scholar-citations", extract_scholar_citations),
         ),

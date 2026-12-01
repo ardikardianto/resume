@@ -75,10 +75,10 @@ You can also run the updater manually:
 python3 scripts/update-site-metrics.py
 ```
 
-ResearchGate normally blocks GitHub's servers (HTTP 403). To update its numbers, open **Actions → Update site metrics → Run workflow** and fill in the ResearchGate reads and citations boxes; blank boxes keep the current values. Locally, the same works with environment variables:
+ResearchGate normally blocks GitHub's servers (HTTP 403), and Google Scholar often does too (HTTP 429). To update their numbers, open **Actions → Update site metrics → Run workflow** and fill in the ResearchGate reads, ResearchGate citations and Google Scholar citations boxes. A blank ResearchGate box keeps the current value; a blank Scholar box tries Scholar automatically and keeps the current value if it is blocked. Locally, the same works with environment variables:
 
 ```bash
-RESEARCHGATE_READS=11364 RESEARCHGATE_CITATIONS=61 python3 scripts/update-site-metrics.py
+RESEARCHGATE_READS=11364 RESEARCHGATE_CITATIONS=61 GOOGLE_SCHOLAR_CITATIONS=80 python3 scripts/update-site-metrics.py
 ```
 
 The workflow commits only when a metric changes. If ResearchGate blocks automated access, the existing ResearchGate values are preserved and the other metrics still update.

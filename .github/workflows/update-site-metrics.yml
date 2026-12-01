@@ -13,6 +13,10 @@ on:
         description: "ResearchGate citations (leave blank to keep the current value)"
         required: false
         type: string
+      google_scholar_citations:
+        description: "Google Scholar citations (copy from your Scholar profile; leave blank to try fetching it automatically)"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -33,6 +37,7 @@ jobs:
         env:
           RESEARCHGATE_READS: ${{ inputs.researchgate_reads }}
           RESEARCHGATE_CITATIONS: ${{ inputs.researchgate_citations }}
+          GOOGLE_SCHOLAR_CITATIONS: ${{ inputs.google_scholar_citations }}
         run: python scripts/update-site-metrics.py
 
       - name: Install PDF update dependencies
